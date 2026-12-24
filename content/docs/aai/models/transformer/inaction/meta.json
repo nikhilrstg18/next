@@ -1,0 +1,10 @@
+{
+  "title": "In Action",
+  "description": "Bringing the Tensors Into the Picture",
+  "root": false,
+  "pages": [
+    "encoder",
+    "attention",
+    "decoder"
+  ]
+}

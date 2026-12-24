@@ -1,0 +1,14 @@
+{
+  "title": "Applied AI",
+  "description": "Applied AI concepts and examples",
+  "root": true,
+  "index": 5,
+  "pages": [
+    "genai",
+    "models",
+    "llms",
+    "langchain",
+    "langgraph",
+    "deepagents"
+  ]
+}

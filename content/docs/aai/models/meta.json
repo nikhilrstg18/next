@@ -1,0 +1,11 @@
+{
+  "title": "Models",
+  "description": "AI Models concepts and examples",
+  "root": false,
+  "pages": [
+    "lm",
+    "Auto-Encoders",
+    "Generative-Adversarial-Network",
+    "transformer"
+  ]
+}
