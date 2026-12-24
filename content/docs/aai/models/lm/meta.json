@@ -3,6 +3,7 @@
   "description": "Language Models concepts and examples",
   "root": false,
   "pages": [
+    "models",
     "ngram",
     "neural",
     "rnn",
