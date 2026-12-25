@@ -1,0 +1,138 @@
+---
+title: N-Gram
+description: Type of language model that uses n-grams to understand and generate human language.
+---
+
+## What is N-Gram?
+
+> Given the sequence of words, what is the probability of next word?
+
+- `N-gram` is a contiguous sequence of `N` items (words or characters) from text/speech.
+- The items can be letters, words or base pairs according to the application.
+- They are fundamental concept used in various NLP tasks such as language modeling, text classification, machine translation and more.
+- The value of `N` determines the order of the `N-gram`.
+
+### Types
+
+- **Unigrams** (1-grams) are single words
+
+- **Bigrams** (2-grams) are pairs of consecutive words
+
+- **Trigrams** (3-grams) are triplets of consecutive words and so on...
+
+
+Let's say we have the sentence: 
+
+> The cat sat on the mat
+
+![Difference between unigram, bigram, and trigram](./n-1.jpg 'Difference between unigram, bigram, and trigram')
+
+
+
+## Mathematically 
+
+
+**N**-**gram** (n-grams) are combination of N consecutive words
+
+`N-gram`s can be of various types based on the value of 'n':
+
+> The Sun rises in the east
+
+- Given Sequence of words
+
+  `W` = w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, ... ,w<sub>n</sub>
+
+- Probability of next word
+
+  P( w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, ... ,w<sub>n</sub> ) = Sum of P( w<sub>i</sub> | w<sub>i</sub>, w<sub>2</sub>, ... ,w<sub>i-1</sub>) where i = 1 to n
+
+  i.e. = P( w<sub>i</sub>) \* P( w<sub>2</sub> | w<sub>1</sub> ) \* P( w<sub>3</sub> | w<sub>2</sub>, w<sub>1</sub> ) \* P( w<sub>i</sub> | w<sub>1</sub>,... , w<sub>i-1</sub> )
+
+To Prove above example as per this interpretation
+
+1. P( The ) \* P ( sun | the ) \* P ( rises | the sun ) \* .... \* P ( east | the sun rises in the)
+2. P( The ) \* P ( sun | the ) \* P ( rises | the sun ) \* .... \* P ( west | the sun rises in the)
+
+For comparison of **#1** and **#2**, we can take ratio and result will be
+
+`P( east | the sun rises in the) / P( east | the sun rises in the)`
+
+Now, if you take your corpus as entire web or a book or some context, the **#1** has higher probability then **#2**
+
+  eg. "I am happy...."
+
+  "I am" : `100`
+
+  "am happy" : `40`
+
+  "am sad" : `10`
+
+  P( "happy" | "am" ) = `40 / ( 40 + 10 ) = 0.8`
+
+
+### Implementation of N-grams
+- `text.split()`: Splits the text into a list of words (tokens).
+- `[tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)]`: Generates n-grams by creating tuples of consecutive words.
+- `return ngrams`: Returns the list of generated n-grams.
+
+```py
+def generate_ngrams(text, n):
+    tokens = text.split()
+    ngrams = [tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)]
+    return ngrams
+
+
+text = "The Sun rises in the east"
+
+unigrams = generate_ngrams(text, 1)
+bigrams = generate_ngrams(text, 2)
+trigrams = generate_ngrams(text, 3)
+
+print("Unigrams:", unigrams)
+print("Bigrams:", bigrams)
+print("Trigrams:", trigrams)
+```
+
+**Output**
+
+```
+Unigrams: [('The',), ('Sun',), ('rises',), ('in',), ('the',), ('east',)]
+Bigrams: [('The', 'Sun'), ('Sun', 'rises'), ('rises', 'in'), ('in', 'the'), ('the', 'east')]
+Trigrams: [('The', 'Sun', 'rises'), ('Sun', 'rises', 'in'), ('rises', 'in', 'the'), ('in', 'the', 'east')]
+```
+
+## Comparison
+
+| Feature / Aspect | N-gram Models  | RNN (Recurrent Neural Network) | Transformer-based Models |
+| :--- | :--- | :--- | :--- |
+| **Context Window** | Fixed-size (N words) | Flexible (remembers previous states) | Very large (Global attention) |
+| **Semantic Understanding** | Very limited  | Moderate | Good |
+| **Data Efficiency** | Good with small data  | Needs more data | Needs large data |
+| **Speed and Simplicity** | Fast and simple | Slower than N-grams | Slow |
+| **Interpretability** | Easy to understand | Hard to interpret | Black-box |
+| **Use Cases** | Basic NLP tasks | Language modeling, sequence labeling | Translation, summarization, QA |
+
+
+### Applications 
+
+- **Text Prediction & Autocomplete**: Suggests the next word on mobile keyboards and messaging apps based on what you just typed.
+- **Language Modeling**: Predicts likely word sequences so chatbots, translators, and voice assistants sound more natural.
+- **Speech Recognition**: Improves speech-to-text accuracy by predicting the next word from local sentence flow.
+- **Search & Ranking**: Matches key word patterns to help search engines find relevant documents.
+- **Sentiment & Topic Classification**: Identifies tone (like positive or negative) and topics (like sports or politics) from word groups.
+- **Plagiarism Detection**: Compares word patterns across documents to spot copied or reworded text.
+
+### Advantages
+
+- **Simple to Build**: Easy to understand and set up for quick prototypes.
+- **Fast & Lightweight**: Uses very little computing power, making it easy to scale on basic hardware.
+- **Keeps Word Order**: Captures short phrases and local context, like "not good" or "New York City".
+- **Strong Baseline**: Delivers solid starting results for classification, search, and topic detection.
+
+### Challenges & Limitations
+
+- **Data Sparsity**: Longer word sequences rarely repeat in training data, leaving gaps in what the model learns.
+- **No True Meaning**: Recognizes word patterns without actually understanding what the words mean.
+- **Short Memory**: Only looks at nearby words and misses the broader context of a sentence.
+- **Storage** requires to store this bigrams and their results for given sequence of words
+

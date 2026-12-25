@@ -1,27 +1,26 @@
 ---
-title: Language Models
-description: Language Models
+title: Introduction
+description: LMs in NLP
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs/Models`.
 
-## What is Language Models in NLP?
+## What is Language Models?
 
 Language models are an important part of [NLP](https://www.geeksforgeeks.org/nlp/introduction-to-natural-language-processing-nlp/). They learn patterns in language and assign probabilities to word or token sequences, allowing them to predict the next token, complete sequences and estimate how likely a sequence is.
 
-![Next-word prediction from context](./m-1.webp)
+![Next-word prediction from context](./m-1.png 'Next-word prediction from context')
 
 Mathematically, a language model estimates the probability of a sequence of words:
 
-P(w<sub>1</sub>, w<sub>2</sub>, …, w<sub>n</sub>)
+P(**w<sub>1</sub>**, **w<sub>2</sub>**, …, **w<sub>n</sub>**)
 
-where w<sub>1</sub>,w<sub>2</sub>,...w<sub>n</sub> are the words or tokens in the sequence.
+where **w<sub>1</sub>**, **w<sub>2</sub>**, …, **w<sub>n</sub>** are the words or tokens in the sequence.
 ​
 For next-token prediction:
 
-P(w<sub>t</sub> ∣ w<sub>1</sub>,w<sub>2</sub>,...w<sub>t-1</sub>)
+P(**w<sub>t</sub>** ∣ **w<sub>1</sub>**, **w<sub>2</sub>**,... **w<sub>t-1</sub>**)
 
-where w<sub>t</sub> is the next token predicted from the preceding tokens.
+where **w<sub>t</sub>** is the next token predicted from the preceding tokens.
 
 ### Working
 - **Tokenization**: The input text is divided into words, subwords or other tokens.
