@@ -7,25 +7,25 @@ description: Type of language model that uses sequence to sequence networks to u
 
 A Seq2Seq model is a model that takes a sequence of items (words, letters, features of an images…etc) and outputs another sequence of items. A trained model would work like this:
 
-![Sequence to Sequence Model](./agi-16.gif)
+![Sequence to Sequence Model](/docs/aai/models/lm/neural/agi-16.gif)
 
 In neural machine translation, a sequence is a series of words, processed one after another. The output is, likewise, a series of words:
 
-![Neural Machine Translation Model](./agi-16a.gif)
+![Neural Machine Translation Model](/docs/aai/models/lm/neural/agi-16a.gif)
 
 Under the hood, the model is composed of an `encoder` and a `decoder`.
 
 The `encoder` processes each item in the input sequence, it compiles the information it captures into a vector (called the `context`). After processing the entire input sequence, the `encoder` sends the `context` over to the `decoder`, which begins producing the output sequence item by item.
 
-![Sequence to Sequence Model - Components ](./agi-16b.gif)
+![Sequence to Sequence Model - Components ](/docs/aai/models/lm/neural/agi-16b.gif)
 
 The same applies in the case of machine translation.
 
-![Neural Machine translation Model - Components](./agi-16c.gif)
+![Neural Machine translation Model - Components](/docs/aai/models/lm/neural/agi-16c.gif)
 
 The `context` is a vector (an array of numbers, basically) in the case of machine translation. The `encoder` and `decoder` tend to both be recurrent neural networks (Be sure to check out Luis Serrano’s [A friendly introduction to Recurrent Neural Networks](https://www.youtube.com/watch?v=UNmqTiOnRfg) for an intro to RNNs).
 
-![The context is a vector of floats.](./agi-16d.png)
+![The context is a vector of floats.](/docs/aai/models/lm/neural/agi-16d.png)
 
 Later in this post we will visualize vectors in color by assigning brighter colors to the cells with higher values
 
@@ -33,13 +33,13 @@ You can set the size of the `context` vector when you set up your model. It is b
 
 By design, a RNN takes two inputs at each time step: an input (in the case of the `encoder`, one word from the input sentence), and a hidden state. The word, however, needs to be represented by a vector. To transform a word into a vector, we turn to the class of methods called [**word embedding**](https://machinelearningmastery.com/what-are-word-embeddings/) algorithms. These turn words into vector spaces that capture a lot of the meaning/semantic information of the words (e.g. [king - man + woman = queen](http://p.migdal.pl/2017/01/06/king-man-woman-queen-why.html)).
 
-![We need to turn the input words into vectors before processing them. That transformation is done using a word embedding algorithm.](./agi-16e.png)
+![We need to turn the input words into vectors before processing them. That transformation is done using a word embedding algorithm.](/docs/aai/models/lm/neural/agi-16e.png)
 
 We can use pre-trained embeddings or train our own embedding on our dataset. Embedding vectors of size 200 or 300 are typical, we're showing a vector of size four for simplicity.
 
 Now that we’ve introduced our main vectors/tensors, let’s recap the mechanics of an RNN and establish a visual language to describe these models:
 
-![Recurrent Neural Networks](./agi-16f.gif)
+![Recurrent Neural Networks](/docs/aai/models/lm/neural/agi-16f.gif)
 
 The next RNN step takes the second input vector and hidden state #1 to create the output of that time step. Later in the post, we’ll use an animation like this to describe the vectors inside a neural machine translation model.
 
@@ -47,25 +47,25 @@ In the following visualization, each pulse for the encoder or decoder is that RN
 
 Let’s look at the hidden states for the encoder. Notice how the last hidden state is actually the context we pass along to the decoder.
 
-![Neural Machine translation Model - TimeStamps](./agi-16g.gif)
+![Neural Machine translation Model - TimeStamps](/docs/aai/models/lm/neural/agi-16g.gif)
 
 The decoder also maintains a hidden state that it passes from one time step to the next. We just didn’t visualize it in this graphic because we’re concerned with the major parts of the model for now.
 
 Let’s now look at another way to visualize a Seq2Seq model. This animation will make it easier to understand the static graphics that describe these models. This is called an “unrolled” view where instead of showing the one decoder, we show a copy of it for each time step. This way we can look at the inputs and outputs of each time step.
 
-![Neural Machine translation Model - Unrolled](./agi-16h.gif)
+![Neural Machine translation Model - Unrolled](/docs/aai/models/lm/neural/agi-16h.gif)
 
 ### Let’s Pay **Attention** Now
 
 The context vector turned out to be a bottleneck for these types of models. It made it challenging for the models to deal with long sentences. A solution was proposed in Bahdanau et al., 2014 and Luong et al., 2015. These papers introduced and refined a technique called “Attention”, which highly improved the quality of machine translation systems. Attention allows the model to focus on the relevant parts of the input sequence as needed.
 
-![At time step 7, the attention mechanism enables the decoder to focus on the word "étudiant" ("student" in french) before it generates the English translation. This ability to amplify the signal from the relevant part of the input sequence makes attention models produce better results than models without attention.](./agi-16i.png)
+![At time step 7, the attention mechanism enables the decoder to focus on the word "étudiant" ("student" in french) before it generates the English translation. This ability to amplify the signal from the relevant part of the input sequence makes attention models produce better results than models without attention.](/docs/aai/models/lm/neural/agi-16i.png)
 
 Let’s continue looking at attention models at this high level of abstraction. An attention model differs from a classic Seq2Seq model in two main ways:
 
 First, the `encoder` passes a lot more data to the `decoder`. Instead of passing the last hidden state of the encoding stage, the `encoder` passes all the hidden states to the `decoder`:
 
-![At time step 7, the attention mechanism enables the decoder to focus on the word "étudiant" ("student" in french) before it generates the English translation. This ability to amplify the signal from the relevant part of the input sequence makes attention models produce better results than models without attention.](./agi-16j.gif)
+![At time step 7, the attention mechanism enables the decoder to focus on the word "étudiant" ("student" in french) before it generates the English translation. This ability to amplify the signal from the relevant part of the input sequence makes attention models produce better results than models without attention.](/docs/aai/models/lm/neural/agi-16j.gif)
 
 Second, an attention `decoder` does an extra step before producing its output. In order to focus on the parts of the input that are relevant to this decoding time step, the `decoder` does the following:
 
@@ -73,7 +73,7 @@ Second, an attention `decoder` does an extra step before producing its output. I
 2. Give each hidden state a score (let’s ignore how the scoring is done for now)
 3. Multiply each hidden state by its softmaxed score, thus amplifying hidden states with high scores, and drowning out hidden states with low scores
 
-![Attention process](./agi-16k.gif)
+![Attention process](/docs/aai/models/lm/neural/agi-16k.gif)
 
 This scoring exercise is done at each time step on the `decoder` side.
 
@@ -87,21 +87,21 @@ Let us now bring the whole thing together in the following visualization and loo
 6. The output of the **feed-forward neural network**s indicates the output word of this time step.
 7. Repeat for the next time steps
 
-![Seq2Seq Model with Attention](./agi-16l.gif)
+![Seq2Seq Model with Attention](/docs/aai/models/lm/neural/agi-16l.gif)
 
 This is another way to look at which part of the input sentence we’re paying attention to at each decoding step:
 
-![Seq2Seq Model with Attention](./agi-16m.gif)
+![Seq2Seq Model with Attention](/docs/aai/models/lm/neural/agi-16m.gif)
 
 ✏️: the model isn’t just mindless aligning the first word at the output with the first word from the input. It actually learned from the training phase how to align words in that language pair (French and English in our example). An example for how precise this mechanism can be comes from the attention papers listed above:
 
-![Seq2Seq Model with Attention](./agi-16n.png)
+![Seq2Seq Model with Attention](/docs/aai/models/lm/neural/agi-16n.png)
 
 You can see how the model paid attention correctly when outputting "European Economic Area". In French, the order of these words is reversed ("européenne économique zone") as compared to English. Every other word in the sentence is in similar order.
 
 ### Purpose
 
-![Neural Machine translation Model - Simplified](./agi-15.png)
+![Neural Machine translation Model - Simplified](/docs/aai/models/lm/neural/agi-15.png)
 
 - On Left, we see the RRN unrolled at different timestamps having i/p words i.e. x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub> and x<sub>4</sub>
 - the o/p of this is sent to another RRN unrolled at different timestamps to produce o/p i.e. y<sub>1</sub>, y<sub>2</sub>, y<sub>3</sub>, y<sub>4</sub> and **y**<sub>**5**</sub>
@@ -112,7 +112,7 @@ Reason1:
 
 When you ask for a translation, the translator first listens to the entire sentence to understand it fully. They don't start translating while you're still speaking. The translation process begins only after they have heard the complete sentence in the source language.
 
-![RNN Architecture](./agi-15a.png)
+![RNN Architecture](/docs/aai/models/lm/neural/agi-15a.png)
 
 - 1st word you heard you processed it.
 - 2nd word, you heard you processed it.
@@ -126,7 +126,7 @@ Reason2:
 
 Variable length of both i/p and output. Its not necessary that if my i/p has 4 words, the translated o/p will also have 4 words, it may have 5,it may have 3
 
-![Encoder-Decoder Architecture](./agi-15b.png)
+![Encoder-Decoder Architecture](/docs/aai/models/lm/neural/agi-15b.png)
 
 - on left, **N**atural **L**language **U**nderstanding `NLU` kicks-in i.e. this part of architecture is performing understanding, because its understanding the information aka `Encoder`
 - on right, this part of architecture is performing generation of translation aka `Decoder`

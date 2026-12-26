@@ -1,11 +1,10 @@
 {
-  "title": "Models",
-  "description": "AI Models concepts and examples",
+  "title": "Language Models",
+  "description": "How AI Reads and Writes",
   "root": false,
   "pages": [
     "lm",
-    "Auto-Encoders",
-    "Generative-Adversarial-Network",
-    "transformer"
+    "statistical",
+    "neural"
   ]
 }
