@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "cn": "^0.5.2",
-    "flexsearch": "^0.8.212",
     "fumadocs-core": "17.0.3",
     "fumadocs-mdx": "16.1.6",
     "fumadocs-ui": "17.0.3",
@@ -20,7 +19,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/flexsearch": "^0.7.6",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
